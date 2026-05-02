@@ -1,0 +1,110 @@
+package com.klef.fsad.exam.model;
+
+import jakarta.persistence.*;
+import java.time.LocalDate;
+
+@Entity
+public class Order {
+
+    @Id
+    @Column(nullable = false)
+    private int orderId;   // manual ID (must be given)
+
+    private String name;
+    private LocalDate date;
+    private String status;
+    private double amount;
+
+    // Getters & Setters
+    public int getOrderId() { return orderId; }
+    public void setOrderId(int orderId) { this.orderId = orderId; }
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public LocalDate getDate() { return date; }
+    public void setDate(LocalDate date) { this.date = date; }
+
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
+
+    public double getAmount() { return amount; }
+    public void setAmount(double amount) { this.amount = amount; }
+}
+Repository
+package com.klef.fsad.exam.repository;
+
+import com.klef.fsad.exam.model.Order;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface OrderRepository extends JpaRepository<Order, Integer> {
+}
+Service
+package com.klef.fsad.exam.repository;
+
+import com.klef.fsad.exam.model.Order;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface OrderRepository extends JpaRepository<Order, Integer> {
+}
+package com.klef.fsad.exam.controller;
+
+import com.klef.fsad.exam.model.Order;
+import com.klef.fsad.exam.service.OrderService;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/orders")
+public class OrderController {
+
+    private final OrderService service;
+
+    public OrderController(OrderService service) {
+        this.service = service;
+    }
+
+    // POST → Add Order
+    @PostMapping
+    public Order add(@RequestBody Order o) {
+        return service.addOrder(o);
+    }
+
+    // GET → View Orders
+    @GetMapping
+    public List<Order> getAll() {
+        return service.getOrders();
+    }
+}
+package com.klef.fsad.exam.controller;
+
+import com.klef.fsad.exam.model.Order;
+import com.klef.fsad.exam.service.OrderService;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/orders")
+public class OrderController {
+
+    private final OrderService service;
+
+    public OrderController(OrderService service) {
+        this.service = service;
+    }
+
+    // POST → Add Order
+    @PostMapping
+    public Order add(@RequestBody Order o) {
+        return service.addOrder(o);
+    }
+
+    // GET → View Orders
+    @GetMapping
+    public List<Order> getAll() {
+        return service.getOrders();
+    }
+}
+http://localhost:8080/orders
